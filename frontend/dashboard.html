@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Shangla Student Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =====================================================
+           MAIN LAYOUT
+        ===================================================== */
+
+        .dashboard {
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            background: #0b1220;
+            color: white;
+
+            padding: 22px 15px;
+
+            display: flex;
+            flex-direction: column;
+
+            border-right: 1px solid #1e293b;
+
+            overflow-y: auto;
+        }
+
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 7px 10px 23px;
+
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+
+            flex-shrink: 0;
+        }
+
+        .brand h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .brand p {
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+
+        /* MENU LABEL */
+
+        .menu-label {
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+
+            margin: 24px 11px 9px;
+        }
+
+
+        /* NAVIGATION */
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            width: 100%;
+
+            border: none;
+            background: transparent;
+
+            color: #cbd5e1;
+
+            padding: 12px 13px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            text-align: left;
+
+            font-size: 13px;
+
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #172033;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #2563eb;
+            color: white;
+
+            box-shadow:
+                0 5px 15px rgba(37, 99, 235, 0.20);
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            display: inline-flex;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           ADMIN AREA
+        ===================================================== */
+
+        .admin-section {
+            display: none;
+
+            margin-top: 13px;
+            margin-bottom: 7px;
+
+            padding-top: 14px;
+
+            border-top: 1px solid #1e293b;
+        }
+
+        .admin-label {
+            color: #a78bfa;
+
+            font-size: 9px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            margin: 0 11px 7px;
+        }
+
+        .admin-btn {
+            width: 100%;
+
+            border: 1px solid rgba(167, 139, 250, 0.25);
+
+            background: rgba(124, 58, 237, 0.15);
+
+            color: #ddd6fe;
+
+            padding: 12px 13px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            text-align: left;
+
+            font-size: 13px;
+
+            transition: all 0.2s ease;
+        }
+
+        .admin-btn:hover {
+            background: #6d28d9;
+            color: white;
+
+            border-color: #7c3aed;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BOTTOM
+        ===================================================== */
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            padding-top: 20px;
+        }
+
+
+        /* USER MINI PROFILE */
+
+        .mini-profile {
+            background: #111c2f;
+
+            border: 1px solid #1e293b;
+
+            border-radius: 11px;
+
+            padding: 11px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 9px;
+        }
+
+        .mini-avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #dbeafe;
+            color: #2563eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            flex-shrink: 0;
+        }
+
+        .mini-info {
+            min-width: 0;
+        }
+
+        .mini-name {
+            color: #f8fafc;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mini-role {
+            color: #64748b;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+
+            text-transform: capitalize;
+        }
+
+
+        /* =====================================================
+           LOGOUT BUTTON
+           IMPORTANT: SEPARATE FROM .nav
+        ===================================================== */
+
+        .logout-btn {
+            width: 100%;
+            height: 42px;
+
+            padding: 0 13px;
+
+            border-radius: 9px;
+
+            border: 1px solid #263449;
+
+            background: #111c2f;
+
+            color: #cbd5e1;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+
+            justify-content: flex-start;
+
+            gap: 10px;
+
+            font-size: 12px;
+            font-weight: 500;
+
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: #1e293b;
+
+            border-color: #475569;
+
+            color: #ffffff;
+        }
+
+        .logout-btn:active {
+            transform: scale(0.98);
+        }
+
+        .logout-icon {
+            width: 22px;
+
+            display: inline-flex;
+            justify-content: center;
+
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           MAIN CONTENT
+        ===================================================== */
+
+        .main {
+            margin-left: 255px;
+
+            min-height: 100vh;
+
+            padding: 32px;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+
+            margin-bottom: 7px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-top: 7px;
+        }
+
+
+        /* PROFILE BOX */
+
+        .profile-box {
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            padding: 9px 14px 9px 9px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            box-shadow:
+                0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #dbeafe;
+            color: #2563eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .profile-email {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            color: #64748b;
+
+            font-size: 10px;
+
+            margin-top: 2px;
+
+            text-transform: capitalize;
+        }
+
+
+        /* =====================================================
+           STAT CARDS
+        ===================================================== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 17px;
+
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 4px 16px rgba(15, 23, 42, 0.04);
+
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 9px 22px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 19px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+
+            margin-top: 17px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-header {
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+        }
+
+        .section-header p {
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           QUICK ACCESS
+        ===================================================== */
+
+        .quick-actions {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            width: 100%;
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 13px;
+
+            padding: 21px;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 4px 15px rgba(15, 23, 42, 0.035);
+
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+
+            border-color: #bfdbfe;
+
+            box-shadow:
+                0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        .action-icon {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 11px;
+
+            background: #f1f5f9;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+
+            margin-bottom: 14px;
+        }
+
+        .action-card h3 {
+            font-size: 14px;
+        }
+
+        .action-card p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+           AI CARD
+        ===================================================== */
+
+        .ai-card {
+            background: linear-gradient(
+                135deg,
+                #172554,
+                #312e81
+            );
+
+            color: white;
+
+            border-radius: 16px;
+
+            padding: 27px;
+
+            display: flex;
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            box-shadow:
+                0 10px 28px rgba(49, 46, 129, 0.17);
+        }
+
+        .ai-left {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .ai-icon {
+            width: 49px;
+            height: 49px;
+
+            border-radius: 13px;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            flex-shrink: 0;
+        }
+
+        .ai-card h2 {
+            font-size: 18px;
+
+            margin-bottom: 6px;
+        }
+
+        .ai-card p {
+            color: #c7d2fe;
+
+            font-size: 12px;
+        }
+
+        .ai-button {
+            background: white;
+
+            border: none;
+
+            color: #312e81;
+
+            padding: 12px 19px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+
+            transition: all 0.2s ease;
+        }
+
+        .ai-button:hover {
+            background: #eef2ff;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .stats,
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL TABLET
+        ===================================================== */
+
+        @media (max-width: 760px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+
+                padding: 22px;
+            }
+
+            .header {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .profile-box {
+                width: 100%;
+            }
+
+            .ai-card {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 560px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+                height: auto;
+
+                min-height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+
+                padding: 18px;
+            }
+
+            .stats,
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .profile-box {
+                width: 100%;
+            }
+
+            .ai-left {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🎓
+            </div>
+
+            <div>
+
+                <h2>
+                    Shangla Portal
+                </h2>
+
+                <p>
+                    University of Shangla
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <div class="menu-label">
+            Main Menu
+        </div>
+
+
+        <nav class="nav">
+
+
+            <!-- DASHBOARD -->
+
+            <button
+                class="nav-btn active"
+                onclick="go('dashboard.html')">
+
+                <span class="nav-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <!-- ADMIN -->
+
+            <div
+                id="adminSection"
+                class="admin-section">
+
+                <div class="admin-label">
+                    Administration
+                </div>
+
+                <button
+                    class="admin-btn"
+                    onclick="go('admin.html')">
+
+                    <span class="nav-icon">
+                        🛡️
+                    </span>
+
+                    <span>
+                        Admin Dashboard
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- SUBJECTS -->
+
+            <button
+                class="nav-btn"
+                onclick="go('subjects.html')">
+
+                <span class="nav-icon">
+                    📚
+                </span>
+
+                <span>
+                    Subjects
+                </span>
+
+            </button>
+
+
+            <!-- ASSIGNMENTS -->
+
+            <button
+                class="nav-btn"
+                onclick="go('assignments.html')">
+
+                <span class="nav-icon">
+                    📝
+                </span>
+
+                <span>
+                    Assignments
+                </span>
+
+            </button>
+
+
+            <!-- NOTES -->
+
+            <button
+                class="nav-btn"
+                onclick="go('notes.html')">
+
+                <span class="nav-icon">
+                    📖
+                </span>
+
+                <span>
+                    Notes
+                </span>
+
+            </button>
+
+
+            <!-- TASKS -->
+
+            <button
+                class="nav-btn"
+                onclick="go('tasks.html')">
+
+                <span class="nav-icon">
+                    ✅
+                </span>
+
+                <span>
+                    Tasks
+                </span>
+
+            </button>
+
+
+            <!-- AI -->
+
+            <button
+                class="nav-btn"
+                onclick="go('ai-assistant.html')">
+
+                <span class="nav-icon">
+                    🤖
+                </span>
+
+                <span>
+                    AI Study Assistant
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+        <!-- =================================================
+             SIDEBAR BOTTOM
+        ================================================= -->
+
+        <div class="sidebar-bottom">
+
+
+            <!-- MINI PROFILE -->
+
+            <div class="mini-profile">
+
+                <div
+                    class="mini-avatar"
+                    id="miniAvatar">
+
+                    U
+
+                </div>
+
+
+                <div class="mini-info">
+
+                    <div
+                        class="mini-name"
+                        id="miniName">
+
+                        User
+
+                    </div>
+
+
+                    <div
+                        class="mini-role"
+                        id="miniRole">
+
+                        Student
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+
+                <span class="logout-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Sign out
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+
+            <div>
+
+                <div class="eyebrow">
+                    University of Shangla
+                </div>
+
+
+                <h1>
+                    Your Academic Dashboard
+                </h1>
+
+
+                <p class="subtitle">
+                    Manage your subjects, assignments, notes,
+                    tasks and AI study assistance in one place.
+                </p>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div class="profile-box">
+
+
+                <div
+                    class="avatar"
+                    id="avatar">
+
+                    U
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="profile-email"
+                        id="userEmail">
+
+                        Loading...
+
+                    </div>
+
+
+                    <div
+                        class="profile-role"
+                        id="userRole">
+
+                        Student
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <section class="stats">
+
+
+            <!-- SUBJECTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📚
+                </div>
+
+                <h2 id="subjectCount">
+                    6
+                </h2>
+
+                <p>
+                    Enrolled Subjects
+                </p>
+
+            </div>
+
+
+            <!-- ASSIGNMENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📝
+                </div>
+
+                <h2 id="assignmentCount">
+                    0
+                </h2>
+
+                <p>
+                    Assignments
+                </p>
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📖
+                </div>
+
+                <h2 id="noteCount">
+                    0
+                </h2>
+
+                <p>
+                    My Notes
+                </p>
+
+            </div>
+
+
+            <!-- AI -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🤖
+                </div>
+
+                <h2>
+                    AI
+                </h2>
+
+                <p>
+                    Study Assistant
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             QUICK ACCESS
+        ================================================= -->
+
+        <section>
+
+
+            <div class="section-header">
+
+                <h2>
+                    Quick Access
+                </h2>
+
+                <p>
+                    Your academic tools in one place.
+                </p>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <!-- SUBJECTS -->
+
+                <button
+                    class="action-card"
+                    onclick="go('subjects.html')">
+
+                    <div class="action-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Subjects
+                    </h3>
+
+                    <p>
+                        View your university subjects
+                        and courses.
+                    </p>
+
+                </button>
+
+
+                <!-- ASSIGNMENTS -->
+
+                <button
+                    class="action-card"
+                    onclick="go('assignments.html')">
+
+                    <div class="action-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Assignments
+                    </h3>
+
+                    <p>
+                        Manage assignments and
+                        track deadlines.
+                    </p>
+
+                </button>
+
+
+                <!-- NOTES -->
+
+                <button
+                    class="action-card"
+                    onclick="go('notes.html')">
+
+                    <div class="action-icon">
+                        📖
+                    </div>
+
+                    <h3>
+                        Notes
+                    </h3>
+
+                    <p>
+                        Organize and review your
+                        study notes.
+                    </p>
+
+                </button>
+
+
+                <!-- TASKS -->
+
+                <button
+                    class="action-card"
+                    onclick="go('tasks.html')">
+
+                    <div class="action-icon">
+                        ✅
+                    </div>
+
+                    <h3>
+                        Tasks
+                    </h3>
+
+                    <p>
+                        Manage your daily
+                        study tasks.
+                    </p>
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             AI STUDY ASSISTANT
+        ================================================= -->
+
+        <section class="ai-card">
+
+
+            <div class="ai-left">
+
+
+                <div class="ai-icon">
+                    🤖
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        AI Study Assistant
+                    </h2>
+
+                    <p>
+                        Get step-by-step help with
+                        your university studies.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="ai-button"
+                onclick="go('ai-assistant.html')">
+
+                Open AI Assistant →
+
+            </button>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =====================================================
+     API
+===================================================== -->
+
+<script src="js/api.js"></script>
+
+
+<script>
+
+    /* =====================================================
+       LOGIN CHECK
+    ===================================================== */
+
+    const token =
+        localStorage.getItem("token");
+
+    const userData =
+        localStorage.getItem("user");
+
+
+    if (!token || !userData) {
+
+        window.location.href =
+            "login.html";
+
+    }
+
+
+    /* =====================================================
+       USER DATA
+    ===================================================== */
+
+    let user = null;
+
+
+    try {
+
+        user =
+            JSON.parse(userData);
+
+    } catch (error) {
+
+        console.error(
+            "User data error:",
+            error
+        );
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        window.location.href =
+            "login.html";
+
+    }
+
+
+    /* =====================================================
+       DISPLAY USER
+    ===================================================== */
+
+    if (user) {
+
+        const email =
+            user.email || "Student";
+
+
+        const firstLetter =
+            email.charAt(0).toUpperCase();
+
+
+        /*
+            Top profile
+        */
+
+        document.getElementById(
+            "userEmail"
+        ).textContent = email;
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            user.role || "student";
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            firstLetter;
+
+
+        /*
+            Sidebar profile
+        */
+
+        document.getElementById(
+            "miniName"
+        ).textContent =
+            email.split("@")[0];
+
+
+        document.getElementById(
+            "miniRole"
+        ).textContent =
+            user.role || "student";
+
+
+        document.getElementById(
+            "miniAvatar"
+        ).textContent =
+            firstLetter;
+
+    }
+
+
+    /* =====================================================
+       ADMIN ACCESS
+    ===================================================== */
+
+    if (
+        user &&
+        user.role === "admin"
+    ) {
+
+        document.getElementById(
+            "adminSection"
+        ).style.display = "block";
+
+    }
+
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+
+    function go(page) {
+
+        window.location.href =
+            page;
+
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ===================================================== */
+
+    function logout() {
+
+        localStorage.removeItem(
+            "token"
+        );
+
+        localStorage.removeItem(
+            "user"
+        );
+
+        window.location.href =
+            "login.html";
+
+    }
+
+
+    /* =====================================================
+       ASSIGNMENT COUNT
+    ===================================================== */
+
+    async function loadAssignmentCount() {
+
+        if (!user || !user.id) {
+            return;
+        }
+
+
+        try {
+
+            const result =
+                await apiRequest(
+                    `/assignments?student_id=${user.id}`
+                );
+
+
+            const assignments =
+                result.assignments || [];
+
+
+            document.getElementById(
+                "assignmentCount"
+            ).textContent =
+                assignments.length;
+
+
+        } catch (error) {
+
+            console.error(
+                "Assignment count error:",
+                error
+            );
+
+
+            document.getElementById(
+                "assignmentCount"
+            ).textContent = "0";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       NOTE COUNT
+    ===================================================== */
+
+    async function loadNoteCount() {
+
+        if (!user || !user.id) {
+            return;
+        }
+
+
+        try {
+
+            const result =
+                await apiRequest(
+                    `/notes?student_id=${user.id}`
+                );
+
+
+            const notes =
+                result.notes || [];
+
+
+            document.getElementById(
+                "noteCount"
+            ).textContent =
+                notes.length;
+
+
+        } catch (error) {
+
+            console.error(
+                "Note count error:",
+                error
+            );
+
+
+            document.getElementById(
+                "noteCount"
+            ).textContent = "0";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       LOAD DASHBOARD DATA
+    ===================================================== */
+
+    loadAssignmentCount();
+
+    loadNoteCount();
+
+
+</script>
+
+
+</body>
+</html>

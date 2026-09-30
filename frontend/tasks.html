@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tasks | Shangla Student Portal</title>
+
+    <script src="js/api.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            font-size: 30px;
+        }
+
+        .topbar p {
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .stat-card strong {
+            font-size: 28px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+        }
+
+        .add-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .task {
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .task-left input {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .completed .task-title {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .task-date {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .priority {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .delete-btn {
+            border: none;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 8px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 10px;
+            color: #9ca3af;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1>My Tasks</h1>
+            <p>Manage your study tasks and stay organized.</p>
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            ← Dashboard
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <strong id="totalTasks">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <strong id="pendingTasks">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <strong id="completedTasks">0</strong>
+        </div>
+
+    </div>
+
+    <div class="main-grid">
+
+        <!-- ADD TASK -->
+        <div class="card">
+
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Task title"
+                    required
+                >
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="due_date"
+                >
+
+                <button type="submit" class="add-btn">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+        <!-- TASK LIST -->
+        <div class="card">
+
+            <h2>Your Tasks</h2>
+
+            <div id="taskList" class="task-list">
+                <div class="empty">
+                    Loading tasks...
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        window.location.href = "login.html";
+    }
+
+    const taskForm = document.getElementById("taskForm");
+    const taskList = document.getElementById("taskList");
+
+    async function loadTasks() {
+
+        try {
+
+            const data = await apiRequest(
+                `/tasks?student_id=${user.id}`
+            );
+
+            displayTasks(data.tasks);
+
+        } catch (error) {
+
+            console.error(error);
+
+            taskList.innerHTML = `
+                <div class="empty">
+                    Failed to load tasks.
+                </div>
+            `;
+        }
+    }
+
+    function displayTasks(tasks) {
+
+        document.getElementById("totalTasks").textContent =
+            tasks.length;
+
+        document.getElementById("completedTasks").textContent =
+            tasks.filter(task => task.is_completed).length;
+
+        document.getElementById("pendingTasks").textContent =
+            tasks.filter(task => !task.is_completed).length;
+
+        if (tasks.length === 0) {
+
+            taskList.innerHTML = `
+                <div class="empty">
+                    No tasks yet. Add your first task!
+                </div>
+            `;
+
+            return;
+        }
+
+        taskList.innerHTML = tasks.map(task => {
+
+            const priorityClass =
+                task.priority.toLowerCase();
+
+            const dateText =
+                task.due_date
+                    ? `Due: ${new Date(task.due_date).toLocaleDateString()}`
+                    : "No due date";
+
+            return `
+
+                <div class="task ${task.is_completed ? "completed" : ""}">
+
+                    <div class="task-left">
+
+                        <input
+                            type="checkbox"
+                            ${task.is_completed ? "checked" : ""}
+                            onchange="toggleTask('${task.id}')"
+                        >
+
+                        <div>
+
+                            <div class="task-title">
+                                ${escapeHTML(task.title)}
+                            </div>
+
+                            <div class="task-date">
+                                ${dateText}
+                            </div>
+
+                            <span class="priority ${priorityClass}">
+                                ${task.priority}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteTask('${task.id}')"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            `;
+
+        }).join("");
+    }
+
+    taskForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const title =
+            document.getElementById("title").value.trim();
+
+        const priority =
+            document.getElementById("priority").value;
+
+        const due_date =
+            document.getElementById("due_date").value;
+
+        const message =
+            document.getElementById("message");
+
+        try {
+
+            const data = await apiRequest("/tasks", {
+
+                method: "POST",
+
+                body: JSON.stringify({
+
+                    student_id: user.id,
+                    title: title,
+                    priority: priority,
+                    due_date: due_date || null
+
+                })
+
+            });
+
+            message.style.color = "green";
+            message.textContent = data.message;
+
+            taskForm.reset();
+
+            document.getElementById("priority").value = "Medium";
+
+            loadTasks();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        }
+
+    });
+
+    async function toggleTask(id) {
+
+        try {
+
+            await apiRequest(`/tasks/${id}/complete`, {
+                method: "PATCH"
+            });
+
+            loadTasks();
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+    async function deleteTask(id) {
+
+        try {
+
+            await apiRequest(`/tasks/${id}`, {
+                method: "DELETE"
+            });
+
+            loadTasks();
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+    function escapeHTML(text) {
+
+        const div = document.createElement("div");
+
+        div.textContent = text;
+
+        return div.innerHTML;
+    }
+
+    loadTasks();
+
+</script>
+
+</body>
+</html>

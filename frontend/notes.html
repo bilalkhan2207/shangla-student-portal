@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Notes | Shangla Student Portal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            border: none;
+            background: white;
+            color: #111827;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .title p {
+            color: #6b7280;
+        }
+
+        .add-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+
+            margin-bottom: 30px;
+        }
+
+        .add-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .save-btn {
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .notes-title {
+            margin-bottom: 18px;
+        }
+
+        #notesContainer {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 20px;
+        }
+
+        .note-card {
+
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+
+            border-top: 4px solid #2563eb;
+        }
+
+        .note-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .subject {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .note-content {
+
+            color: #4b5563;
+
+            line-height: 1.6;
+
+            white-space: pre-wrap;
+
+            margin-bottom: 15px;
+        }
+
+        .date {
+
+            color: #9ca3af;
+
+            font-size: 12px;
+        }
+
+        .empty {
+
+            background: white;
+
+            padding: 40px;
+
+            text-align: center;
+
+            border-radius: 14px;
+
+            color: #6b7280;
+
+            grid-column: 1 / -1;
+        }
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <header class="header">
+
+        <h1>📚 Shangla Student Portal</h1>
+
+        <button
+            class="back-btn"
+            onclick="window.location.href='dashboard.html'">
+
+            ← Dashboard
+
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <div class="title">
+
+            <h2>📖 My Notes</h2>
+
+            <p>
+                Create and organize your personal study notes.
+            </p>
+
+        </div>
+
+
+        <!-- ADD NOTE -->
+
+        <section class="add-box">
+
+            <h2>➕ Create New Note</h2>
+
+
+            <form id="noteForm">
+
+
+                <div class="form-grid">
+
+
+                    <div>
+
+                        <label>Note Title</label>
+
+                        <input
+                            type="text"
+                            id="noteTitle"
+                            placeholder="e.g. Binary Search Notes"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>Subject</label>
+
+                        <select id="subjectId" required>
+
+                            <option value="">
+                                Select Subject
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="full">
+
+                        <label>Note Content</label>
+
+                        <textarea
+                            id="noteContent"
+                            placeholder="Write your study notes here..."
+                            required></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    Save Note
+
+                </button>
+
+
+                <p id="message"></p>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- NOTES -->
+
+        <h2 class="notes-title">
+            Your Notes
+        </h2>
+
+
+        <div id="notesContainer">
+
+            <div class="empty">
+                Loading notes...
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="js/api.js"></script>
+
+
+    <script>
+
+
+        // Check login
+
+        const token = localStorage.getItem("token");
+
+        const userData = localStorage.getItem("user");
+
+
+        if (!token || !userData) {
+
+            window.location.href = "login.html";
+
+        }
+
+
+        const user = JSON.parse(userData);
+
+
+        const subjectSelect =
+            document.getElementById("subjectId");
+
+
+        const notesContainer =
+            document.getElementById("notesContainer");
+
+
+        const message =
+            document.getElementById("message");
+
+
+        // Load subjects
+
+        async function loadSubjects() {
+
+            try {
+
+                const result =
+                    await apiRequest("/subjects");
+
+
+                result.subjects.forEach(subject => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = subject.id;
+
+                    option.textContent =
+                        `${subject.subject_code} - ${subject.title}`;
+
+                    subjectSelect.appendChild(option);
+
+                });
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Subjects error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // Load notes
+
+        async function loadNotes() {
+
+            try {
+
+                const result =
+                    await apiRequest(
+                        `/notes?student_id=${encodeURIComponent(user.id)}`
+                    );
+
+
+                notesContainer.innerHTML = "";
+
+
+                if (
+                    !result.notes ||
+                    result.notes.length === 0
+                ) {
+
+                    notesContainer.innerHTML = `
+
+                        <div class="empty">
+
+                            <h3>No notes yet 📖</h3>
+
+                            <p>
+                                Create your first study note above.
+                            </p>
+
+                        </div>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                result.notes.forEach(note => {
+
+
+                    const card =
+                        document.createElement("div");
+
+
+                    card.className = "note-card";
+
+
+                    card.innerHTML = `
+
+                        <h3>
+                            ${note.title}
+                        </h3>
+
+                        <div class="subject">
+
+                            ${note.subject_code}
+                            -
+                            ${note.subject_title}
+
+                        </div>
+
+                        <div class="note-content">
+
+                            ${note.content}
+
+                        </div>
+
+                        <div class="date">
+
+                            Created:
+                            ${new Date(
+                                note.created_at
+                            ).toLocaleString()}
+
+                        </div>
+
+                    `;
+
+
+                    notesContainer.appendChild(card);
+
+
+                });
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+
+                notesContainer.innerHTML = `
+
+                    <div class="error">
+
+                        Failed to load notes.
+
+                        <br><br>
+
+                        ${error.message}
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        // Create note
+
+        document
+            .getElementById("noteForm")
+            .addEventListener(
+                "submit",
+                async function(event) {
+
+                    event.preventDefault();
+
+
+                    const title =
+                        document.getElementById(
+                            "noteTitle"
+                        ).value;
+
+
+                    const subject_id =
+                        document.getElementById(
+                            "subjectId"
+                        ).value;
+
+
+                    const content =
+                        document.getElementById(
+                            "noteContent"
+                        ).value;
+
+
+                    try {
+
+                        message.textContent =
+                            "Saving note...";
+
+
+                        const result =
+                            await apiRequest(
+                                "/notes",
+                                {
+
+                                    method: "POST",
+
+                                    body: JSON.stringify({
+
+                                        student_id:
+                                            user.id,
+
+                                        subject_id:
+                                            subject_id,
+
+                                        title:
+                                            title,
+
+                                        content:
+                                            content
+
+                                    })
+
+                                }
+                            );
+
+
+                        message.textContent =
+                            "✅ Note saved successfully!";
+
+
+                        document
+                            .getElementById("noteForm")
+                            .reset();
+
+
+                        await loadNotes();
+
+                    }
+
+                    catch (error) {
+
+                        message.textContent =
+                            "❌ " + error.message;
+
+                    }
+
+                }
+            );
+
+
+        // Start
+
+        loadSubjects();
+
+        loadNotes();
+
+
+    </script>
+
+
+</body>
+
+</html>

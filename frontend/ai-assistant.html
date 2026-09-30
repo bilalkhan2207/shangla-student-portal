@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Assistant | Shangla Student Portal</title>
+
+    <script src="js/api.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .title-section h1 {
+            font-size: 30px;
+        }
+
+        .title-section p {
+            color: #6b7280;
+            margin-top: 7px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #111827;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+        }
+
+        .ai-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+            overflow: hidden;
+        }
+
+        .ai-header {
+            background: #111827;
+            color: white;
+            padding: 22px 25px;
+        }
+
+        .ai-header h2 {
+            margin-bottom: 6px;
+        }
+
+        .ai-header p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .chat-box {
+            height: 500px;
+            padding: 25px;
+            overflow-y: auto;
+            background: #f9fafb;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 70px 20px;
+            color: #6b7280;
+        }
+
+        .welcome .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h3 {
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 18px;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: 14px 17px;
+            border-radius: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .message.user .bubble {
+            background: #2563eb;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai .bubble {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-bottom-left-radius: 4px;
+        }
+
+        .input-area {
+            border-top: 1px solid #e5e7eb;
+            padding: 18px;
+            background: white;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        textarea {
+            flex: 1;
+            resize: none;
+            min-height: 55px;
+            max-height: 130px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 14px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .send-btn {
+            width: 100px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .send-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .suggestion {
+            border: 1px solid #d1d5db;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .suggestion:hover {
+            background: #f3f4f6;
+        }
+
+        .typing {
+            color: #6b7280;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 700px) {
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .chat-box {
+                height: 450px;
+            }
+
+            .bubble {
+                max-width: 88%;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+
+            .send-btn {
+                width: 100%;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+
+        <div class="title-section">
+            <h1>🤖 AI Study Assistant</h1>
+            <p>Your personal academic assistant for University of Shangla.</p>
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+    <div class="ai-card">
+
+        <div class="ai-header">
+            <h2>Ask your AI Assistant</h2>
+            <p>Ask about programming, mathematics, networking, assignments, or any study topic.</p>
+        </div>
+
+        <div id="chatBox" class="chat-box">
+
+            <div class="welcome">
+
+                <div class="icon">🤖</div>
+
+                <h3>Hi! I'm your AI Study Assistant</h3>
+
+                <p>
+                    Ask me anything related to your studies.
+                </p>
+
+                <div class="suggestions">
+
+                    <button
+                        class="suggestion"
+                        onclick="useSuggestion('Explain binary search in simple words')">
+                        Explain Binary Search
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        onclick="useSuggestion('What is a database? Explain with an example')">
+                        Explain Database
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        onclick="useSuggestion('Explain networking and LAN, MAN, WAN')">
+                        Explain Networking
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        onclick="useSuggestion('Explain linear algebra in simple words')">
+                        Explain Linear Algebra
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <div class="input-row">
+
+                <textarea
+                    id="prompt"
+                    placeholder="Ask your study question..."
+                    onkeydown="handleEnter(event)"
+                ></textarea>
+
+                <button
+                    id="sendBtn"
+                    class="send-btn"
+                    onclick="sendMessage()">
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        window.location.href = "login.html";
+    }
+
+    const chatBox = document.getElementById("chatBox");
+    const promptInput = document.getElementById("prompt");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function useSuggestion(text) {
+
+        promptInput.value = text;
+
+        promptInput.focus();
+
+    }
+
+
+    function addMessage(type, text) {
+
+        const message = document.createElement("div");
+
+        message.className = `message ${type}`;
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "bubble";
+
+        bubble.textContent = text;
+
+        message.appendChild(bubble);
+
+        chatBox.appendChild(message);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+
+    async function sendMessage() {
+
+        const prompt = promptInput.value.trim();
+
+        if (!prompt) {
+            return;
+        }
+
+        addMessage("user", prompt);
+
+        promptInput.value = "";
+
+        sendBtn.disabled = true;
+
+        const typing = document.createElement("div");
+
+        typing.className = "typing";
+
+        typing.textContent = "AI is thinking...";
+
+        chatBox.appendChild(typing);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+
+        try {
+
+            const data = await apiRequest("/ai", {
+
+                method: "POST",
+
+                body: JSON.stringify({
+
+                    student_id: user.id,
+
+                    prompt: prompt
+
+                })
+
+            });
+
+            typing.remove();
+
+            addMessage("ai", data.answer);
+
+        } catch (error) {
+
+            typing.remove();
+
+            addMessage(
+                "ai",
+                "Sorry, I couldn't generate a response. Please check the AI server configuration."
+            );
+
+            console.error("AI Error:", error);
+
+        } finally {
+
+            sendBtn.disabled = false;
+
+            promptInput.focus();
+
+        }
+
+    }
+
+
+    function handleEnter(event) {
+
+        if (event.key === "Enter" && !event.shiftKey) {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

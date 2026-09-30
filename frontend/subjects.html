@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Subjects | Shangla Student Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Main */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        /* Subjects Grid */
+        #subjectsContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.2s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .subject-code {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .subject-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .subject-info {
+            color: #6b7280;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Messages */
+        .message {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            color: #6b7280;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #6b7280;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar h2 {
+                font-size: 18px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <h2>🎓 Shangla Student Portal</h2>
+
+        <a href="dashboard.html" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- Main -->
+    <main class="container">
+
+        <div class="page-header">
+
+            <h1>My Subjects</h1>
+
+            <p>
+                View available university subjects.
+            </p>
+
+        </div>
+
+
+        <!-- Subjects will appear here -->
+        <div id="subjectsContainer">
+
+            <div class="message">
+                Loading subjects...
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        University of Shangla Student Portal © 2026
+
+    </footer>
+
+
+    <!-- API JavaScript -->
+    <script src="js/api.js"></script>
+
+
+    <script>
+
+        // Check login
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            window.location.href = "login.html";
+
+        }
+
+
+        // Subjects container
+        const subjectsContainer =
+            document.getElementById("subjectsContainer");
+
+
+        // Load subjects
+        async function loadSubjects() {
+
+            try {
+
+                const result =
+                    await apiRequest("/subjects");
+
+
+                console.log("Subjects API response:", result);
+
+
+                // Check if subjects exist
+                if (!result.subjects || result.subjects.length === 0) {
+
+                    subjectsContainer.innerHTML = `
+                        <div class="message">
+                            No subjects available yet.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+
+                // Display subjects
+                subjectsContainer.innerHTML =
+                    result.subjects.map(subject => {
+
+                        return `
+                            <div class="subject-card">
+
+                                <span class="subject-code">
+                                    ${subject.subject_code}
+                                </span>
+
+                                <h3>
+                                    ${subject.title}
+                                </h3>
+
+                                <div class="subject-info">
+
+                                    <div>
+                                        <strong>Department:</strong>
+                                        ${subject.department}
+                                    </div>
+
+                                    <div>
+                                        <strong>Credit Hours:</strong>
+                                        ${subject.credit_hours}
+                                    </div>
+
+                                    <div>
+                                        <strong>Semester:</strong>
+                                        ${subject.semester}
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        `;
+
+                    }).join("");
+
+
+            } catch (error) {
+
+                console.error("Subjects Error:", error);
+
+
+                subjectsContainer.innerHTML = `
+                    <div class="message error">
+
+                        <h3>Unable to load subjects.</h3>
+
+                        <p style="margin-top:10px;">
+                            ${error.message}
+                        </p>
+
+                        <p style="margin-top:10px;">
+                            Please make sure the backend server is running.
+                        </p>
+
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // Run function
+        loadSubjects();
+
+    </script>
+
+</body>
+
+</html>
