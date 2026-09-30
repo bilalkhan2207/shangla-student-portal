@@ -15,7 +15,7 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static("frontend"));
+app.use(express.static("public"));
 
 
 // Authentication
@@ -64,13 +64,8 @@ app.get("/api/subjects", async (req, res) => {
 
 // Home
 app.get("/", (req, res) => {
-
-    res.json({
-        message: "Shangla Student Portal API is running!"
-    });
-
+    res.sendFile(__dirname + "/public/login.html");
 });
-
 
 // Database Test
 app.get("/test-db", async (req, res) => {
